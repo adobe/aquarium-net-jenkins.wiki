@@ -73,7 +73,7 @@ pipeline {
   }
   stages {
     stage( 'Running worker' ) {
-      agent { label "winserver2022-vs1712-ci_aws" }
+      agent { label "winserver2022-vs1712-ci_aws" }  // Here you using the Fish Label with the image build by Aqaurium-Bait
       stages {
         stage( 'Executing some workload' ) {
           steps {
@@ -97,7 +97,7 @@ pipeline {
         }
       }
     }
-    stage( 'Wait for the image' ) {
+    stage( 'Wait for the image' ) {  // We waiting for the image outside of the `node` to trigger deallocation process
       steps {
         timeout(time: 2, unit: 'HOURS') {
           echo "Wait for results of ApplicationTask ${task_uid} ..."
