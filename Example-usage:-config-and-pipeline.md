@@ -116,7 +116,7 @@ pipeline {
               ]
             )
           }
-          echo "Created image result: ${result}"
+          echo "Created label result: ${result}"
         }
       }
     }
